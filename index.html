@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine's Day Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 50px 20px;
+      font-size: 3em;
+      font-weight: bold;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6b6b; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ff6b6b; }
+    }
+
+    .heart {
+      width: 100px;
+      height: 90px;
+      background: red;
+      position: relative;
+      margin: 20px auto;
+      transform: rotate(-45deg);
+      animation: heartbeat 1s infinite;
+    }
+
+    .heart:before,
+    .heart:after {
+      content: "";
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart:before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 50px;
+      top: 0;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.2) rotate(-45deg); }
+      100% { transform: scale(1) rotate(-45deg); }
+    }
+
+    section {
+      margin: 40px auto;
+      max-width: 800px;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #fff;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    button {
+      background: #ff6b6b;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      color: #fff;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff4757;
+    }
+  </style>
+</head>
+<body>
+  <header>Happy Valentine’s Day ❤️</header>
+  
+  <div class="heart"></div>
+  
+  <section>
+    <h2>My Love Story</h2>
+    <p>
+      From the moment I met you, my world became brighter.  
+      This portfolio is a little gift to show how much you mean to me.  
+      Every heartbeat, every smile, every memory — all belong to us.
+    </p>
+  </section>
+  
+  <section>
+    <h2>Our Memories</h2>
+    <div class="gallery">
+      <img src="https://source.unsplash.com/200x200/?couple,love" alt="Memory 1">
+      <img src="https://source.unsplash.com/200x200/?romantic,valentine" alt="Memory 2">
+      <img src="https://source.unsplash.com/200x200/?flowers,roses" alt="Memory 3">
+      <img src="https://source.unsplash.com/200x200/?sunset,couple" alt="Memory 4">
+    </div>
+  </section>
+  
+  <section>
+    <h2>Special Surprise</h2>
+    <p>Click the button below for a sweet surprise 💕</p>
+    <button onclick="showSurprise()">Reveal Surprise</button>
+    <p id="surprise" style="font-size:1.5em; margin-top:20px;"></p>
+  </section>
+  
+  <script>
+    function showSurprise() {
+      const messages = [
+        "You are my sunshine ☀️",
+        "Forever & Always ❤️",
+        "My heart beats for you 💓",
+        "You make my world magical ✨",
+        "I love you endlessly 💕"
+      ];
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById("surprise").innerText = randomMessage;
+    }
+  </script>
+</body>
+</html>
+
